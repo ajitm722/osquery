@@ -7,12 +7,12 @@
  * SPDX-License-Identifier: (Apache-2.0 OR GPL-2.0-only)
  */
 
-#include <openssl/x509v3.h>
-
 #include <array>
+#include <cstring>
 #include <ctime>
 #include <iomanip>
 #include <memory>
+#include <openssl/x509v3.h>
 #include <sstream>
 #include <string>
 

@@ -9,10 +9,10 @@
 
 #pragma once
 
+#include <cstdint>
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <sys/types.h>
-
 #ifdef WIN32
 #include <iomanip>
 #include <map>

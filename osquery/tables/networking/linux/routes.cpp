@@ -7,13 +7,13 @@
  * SPDX-License-Identifier: (Apache-2.0 OR GPL-2.0-only)
  */
 
+#include <boost/algorithm/string/trim.hpp>
+#include <chrono>
 #include <linux/netlink.h>
 #include <linux/rtnetlink.h>
 #include <net/if.h>
 #include <poll.h>
 #include <sys/socket.h>
-
-#include <boost/algorithm/string/trim.hpp>
 
 #include <osquery/core/core.h>
 #include <osquery/core/tables.h>
@@ -270,5 +270,5 @@ QueryData genRoutes(QueryContext& context) {
   free(netlink_buffer);
   return results;
 }
-}
-}
+} // namespace tables
+} // namespace osquery

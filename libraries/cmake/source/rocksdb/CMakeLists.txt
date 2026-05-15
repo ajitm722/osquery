@@ -6,9 +6,15 @@
 # SPDX-License-Identifier: (Apache-2.0 OR GPL-2.0-only)
 
 function(rocksdbMain)
+  # Apply Ubuntu 24.04 compatibility patches
+  execute_process(
+    COMMAND git apply "${CMAKE_CURRENT_SOURCE_DIR}/patches/fix-ubuntu24-cstdint.patch"
+    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/src"
+    ERROR_QUIET
+  )
   set(library_root "${CMAKE_CURRENT_SOURCE_DIR}/src")
   set(crc32_impl "${library_root}/util/crc32c.cc")
-
+  
   add_library(thirdparty_rocksdb
     "${CMAKE_CURRENT_SOURCE_DIR}/version/build_version.cc"
 

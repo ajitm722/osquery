@@ -6,6 +6,12 @@
 # SPDX-License-Identifier: (Apache-2.0 OR GPL-2.0-only)
 
 function(libauditMain)
+  # Apply Ubuntu 24.04 compatibility patches
+  execute_process(
+    COMMAND git apply "${CMAKE_CURRENT_SOURCE_DIR}/patches/fix-ubuntu24-audit.patch"
+    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/src"
+    ERROR_QUIET
+  )
   set(library_root "${CMAKE_CURRENT_SOURCE_DIR}/src")
 
   add_library(thirdparty_libaudit

@@ -8,7 +8,7 @@
  */
 
 #pragma once
-
+#include <cstdint>
 #include <osquery/logger/logger.h>
 #include <osquery/tables/system/linux/dbus/uniquedbusconnection.h>
 #include <osquery/tables/system/linux/dbus/uniquedbusmessage.h>

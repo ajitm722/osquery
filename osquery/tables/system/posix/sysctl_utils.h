@@ -8,9 +8,11 @@
  */
 
 #pragma once
-
+#ifndef __linux__
 #include <sys/sysctl.h>
-
+#else
+#define CTL_MAXNAME 12
+#endif
 #include <osquery/core/tables.h>
 
 namespace osquery {
@@ -39,5 +41,5 @@ void genControlInfo(int* oid,
 void genControlInfoFromName(const std::string& name,
                             QueryData& results,
                             const std::map<std::string, std::string>& config);
-}
-}
+} // namespace tables
+} // namespace osquery

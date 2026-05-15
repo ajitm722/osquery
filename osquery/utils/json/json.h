@@ -12,7 +12,7 @@
 #include <cstddef>
 
 #include <boost/optional.hpp>
-
+#include <cstdint>
 #include <osquery/utils/only_movable.h>
 #include <osquery/utils/status/status.h>
 #include <osquery/utils/system/system.h>

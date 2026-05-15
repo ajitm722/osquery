@@ -7,7 +7,7 @@
  * SPDX-License-Identifier: (Apache-2.0 OR GPL-2.0-only)
  */
 
-#include <sys/sysctl.h>
+// #include <sys/sysctl.h>
 
 #include <boost/algorithm/string/trim.hpp>
 
@@ -16,6 +16,18 @@
 #include <osquery/tables/system/posix/sysctl_utils.h>
 #include <osquery/utils/conversions/split.h>
 #include <osquery/utils/mutex.h>
+
+#include <cstddef> // Ensure size_t is available
+
+// Stub out the dead glibc sysctl function for modern Linux kernels
+static int sysctl(int* name,
+                  int nlen,
+                  void* oldval,
+                  size_t* oldlenp,
+                  void* newval,
+                  size_t newlen) {
+  return -1;
+}
 
 namespace fs = boost::filesystem;
 
@@ -115,5 +127,5 @@ void genControlInfoFromName(const std::string& name,
 
   genControlInfo(mib_path.string(), results, config);
 }
-}
-}
+} // namespace tables
+} // namespace osquery
