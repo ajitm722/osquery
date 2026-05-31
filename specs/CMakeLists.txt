@@ -176,6 +176,7 @@ function(generateNativeTables)
     "linux/lxd_networks.table:linux"
     "linux/lxd_storage_pools.table:linux"
     "linux/memory_info.table:linux"
+    "linux/virtual_memory_info.table:linux"
     "linux/memory_map.table:linux"
     "linux/md_devices.table:linux"
     "linux/md_drives.table:linux"

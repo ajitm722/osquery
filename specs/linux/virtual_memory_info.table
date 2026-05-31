@@ -1,0 +1,30 @@
+table_name("virtual_memory_info")
+description("Linux Virtual Memory statistics.")
+schema([
+    Column("free", BIGINT, "Total number of free pages."),
+    Column("active", BIGINT, "Total number of active pages."),
+    Column("inactive", BIGINT, "Total number of inactive pages."),
+    Column("wired", BIGINT, "Total number of wired (mlocked) pages."),
+    Column("faults", BIGINT, "Total number of page faults."),
+    Column("major_faults", BIGINT, "Total number of major page faults."),
+    Column("page_ins", BIGINT, "Total number of pages paged in from disk or swap."),
+    Column("page_outs", BIGINT, "Total number of pages paged out to disk or swap."),
+    Column("swap_ins", BIGINT, "Total number of swap pages read in from disk."),
+    Column("swap_outs", BIGINT, "Total number of swap pages written out to disk."),
+    Column("dirty", BIGINT, "Total number of dirty pages waiting to be written to disk."),
+    Column("writeback", BIGINT, "Total number of pages being written back to disk."),
+    Column("anon_pages", BIGINT, "Total number of anonymous pages."),
+    Column("mapped", BIGINT, "Total number of mapped pages."),
+    Column("file_pages", BIGINT, "Total number of file backed pages."),
+    Column("slab", BIGINT, "Total number of slab (kernel data structure cache) pages."),
+    Column("swap_cached", BIGINT, "Total number of swap cached pages."),
+    Column("page_tables", BIGINT, "Total number of page table pages."),
+    Column("unevictable", BIGINT, "Total number of unevictable pages."),
+])
+implementation("virtual_memory_info@genVirtualMemoryInfo")
+fuzz_paths([
+    "/proc/vmstat",
+])
+examples([
+  "select * from virtual_memory_info;",
+])

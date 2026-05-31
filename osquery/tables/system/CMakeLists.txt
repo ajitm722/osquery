@@ -68,6 +68,7 @@ function(generateOsqueryTablesSystemSystemtable)
       linux/kernel_keys.cpp
       linux/md_tables.cpp
       linux/memory_info.cpp
+      linux/virtual_memory_info.cpp
       linux/memory_map.cpp
       linux/model_specific_register.cpp
       linux/mounts.cpp
