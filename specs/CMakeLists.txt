@@ -188,6 +188,7 @@ function(generateNativeTables)
     "linux/process_file_events.table:linux"
     "linux/process_namespaces.table:linux"
     "linux/process_open_pipes.table:linux"
+    "linux/process_virtual_memory.table:linux"
     "linux/rpm_package_files.table:linux"
     "linux/rpm_packages.table:linux"
     "linux/seccomp_events.table:linux"

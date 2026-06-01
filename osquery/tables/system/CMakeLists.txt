@@ -77,6 +77,7 @@ function(generateOsqueryTablesSystemSystemtable)
       linux/portage.cpp
       linux/process_open_files.cpp
       linux/process_open_pipes.cpp
+      linux/process_virtual_memory.cpp
       linux/processes.cpp
       linux/rpm_packages.cpp
       linux/secureboot.cpp

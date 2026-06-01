@@ -1,0 +1,25 @@
+table_name("process_virtual_memory")
+description("Per-process virtual memory information from /proc/<pid>/status in bytes.")
+schema([
+    Column("pid", BIGINT, "Process ID", index=True),
+    Column("vm_peak", BIGINT, "Peak virtual memory size, in bytes"),
+    Column("vm_size", BIGINT, "Current total virtual memory size (VSS), in bytes"),
+    Column("vm_lock", BIGINT, "Locked (unswappable) pages, in bytes"),
+    Column("vm_pin", BIGINT, "Pinned (unmovable) pages, in bytes"),
+    Column("vm_hwm", BIGINT, "Peak physical memory (RSS high water mark), in bytes"),
+    Column("vm_rss", BIGINT, "Current physical resident set size, in bytes"),
+    Column("vm_data", BIGINT, "Heap/data segment size, in bytes"),
+    Column("vm_stack", BIGINT, "Stack segment size, in bytes"),
+    Column("vm_exe", BIGINT, "Text/code segment size, in bytes"),
+    Column("vm_lib", BIGINT, "Shared library size, in bytes"),
+    Column("vm_pte", BIGINT, "Page table entry size, in bytes"),
+    Column("vm_swap", BIGINT, "Amount of process memory swapped out, in bytes"),
+])
+implementation("process_virtual_memory@genProcessVirtualMemory")
+fuzz_paths([
+    "/proc",
+])
+examples([
+  "select * from process_virtual_memory where pid = 1;",
+  "select p.name, v.* from processes p JOIN process_virtual_memory v ON p.pid = v.pid WHERE v.vm_swap > 0;",
+])
